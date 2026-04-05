@@ -1,0 +1,119 @@
+﻿:root {
+    --bg-color: #000000;
+    --sky-match: #1b5f81; 
+    --poke-blue: #2458e0; 
+    --poke-yellow: #ffcb05;
+    --poke-blue-logo: #3c5aa6;
+    --border-gray: #a8a8a8;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+    margin: 0; padding: 0; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+}
+
+#mute-btn, #skip-intro-btn { position: fixed; top: 30px; right: 30px; width: 45px; height: 45px; cursor: pointer; z-index: 1001; display: flex; justify-content: center; align-items: center; }
+#skip-intro-btn img, #note-img { width: 100%; height: 100%; filter: brightness(0) invert(1); image-rendering: pixelated; }
+#mute-btn { display: none; }
+#mute-line { position: absolute; width: 120%; height: 4px; background: white; transform: rotate(-45deg); display: none; box-shadow: 2px 2px 0 #000; }
+#mute-btn.is-muted #mute-line { display: block; }
+
+#cinematic { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: black; z-index: 999; }
+#sky-gradient { position: absolute; top: 100%; left: 0; width: 100%; height: 300%; background: linear-gradient(to top, var(--sky-match) 0%, var(--sky-match) 60%, black 100%); transition: top 6s cubic-bezier(0.1, 0, 0.3, 1); z-index: 1; }
+#starCanvas { position: absolute; width: 100%; height: 200%; top: 0; left: 0; z-index: 2; image-rendering: pixelated; transition: transform 20s linear; }
+#cinematic-bg {
+    position: absolute; top: 100%; left: 0; width: 100%; height: 100%;
+    background-image: url('Recursos/Fondos/Imagen cinematica.png');
+    background-size: cover; background-position: center bottom;
+    opacity: 1; transition: top 10s cubic-bezier(0.1, 0, 0.3, 1);
+    z-index: 3; image-rendering: -webkit-optimize-contrast; image-rendering: pixelated;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+}
+#flash-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: white; opacity: 0; pointer-events: none; z-index: 1000; }
+.flash-animation { animation: flashSequence 3s ease-in-out forwards; }
+@keyframes flashSequence { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+/* --- PÁGINA PRINCIPAL (INTRO) --- */
+#intro {
+    position: relative; 
+    width: 100vw; height: 100vh;
+    display: flex; flex-direction: column; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 5vh 0 8vh 0; 
+    background-image: url('Recursos/Fondos/Fondo pantalla principal.png');
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.5s ease-in;
+    text-align: center; box-sizing: border-box;
+}
+
+.intro-visible { opacity: 1 !important; }
+.foliage-frame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.7) 100%); }
+.fade-element { opacity: 0; transform: translateY(20px); transition: opacity 1s ease-out, transform 1s ease-out; z-index: 2; }
+.fade-in-active { opacity: 1; transform: translateY(0); }
+
+/* Logo con ARCO PRONUNCIADO */
+.floating {
+    font-family: 'Pokemon Solid', sans-serif;
+    color: var(--poke-yellow); 
+    font-size: 8.5rem; 
+    letter-spacing: 5px; /* Reducido para que el arco se vea mejor */
+    text-shadow: -6px -6px 0 var(--poke-blue-logo), 6px -6px 0 var(--poke-blue-logo),
+                 -6px 6px 0 var(--poke-blue-logo), 6px 6px 0 var(--poke-blue-logo),
+                 12px 12px 0 rgba(0,0,0,0.6);
+    animation: floatingEffect 3s ease-in-out infinite;
+    position: relative;
+    display: flex; /* Para alinear las letras del arco */
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    margin-top: 10px;
+    transform: none; /* Adiós 3D */
+}
+
+@keyframes floatingEffect {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+} 
+    50% { transform: perspective(400px) rotateX(25deg) scale(1.15) translateY(-15px); } 
+}
+
+/* Grupo Inferior */
+.start-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    z-index: 10;
+}
+
+.main-msg { 
+    font-size: 20px !important; color: #fff; 
+    text-shadow: 3px 3px 0 #000; margin: 0;
+}
+
+#skip-btn {
+    background: #fff; color: #404040; 
+    border: 8px solid var(--poke-blue); border-radius: 20px;
+    padding: 20px 70px; font-family: 'Press Start 2P', cursive;
+    font-size: 28px; cursor: pointer; text-transform: uppercase;
+    box-shadow: 0px 8px 0px #1b4bb0, 10px 10px 20px rgba(0,0,0,0.5); 
+    transition: all 0.1s; outline: none;
+}
+
+#skip-btn:hover { background-color: #f0f0f0; transform: translateY(-2px); box-shadow: 0px 10px 0px #1b4bb0, 12px 12px 25px rgba(0,0,0,0.6); }
+#skip-btn:active { transform: translateY(4px); box-shadow: 0px 4px 0px #1b4bb0, 5px 5px 10px rgba(0,0,0,0.4); }
+
+#menu { width: 90%; max-width: 1000px; padding: 20px; text-align: center; }
+.game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.game-card { background-color: var(--menu-bg); color: var(--text-dark); border: 4px solid var(--border-dark); outline: 2px solid var(--border-gray); outline-offset: -8px; padding: 30px 10px; font-family: 'Press Start 2P', cursive; font-size: 8px; text-transform: uppercase; cursor: pointer; }
+
+.floating span { display: inline-block; position: relative; }
+
+

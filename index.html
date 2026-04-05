@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poke-Arcade: GBA Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/pokemon-solid" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="mute-btn" onclick="toggleMute()">
+        <img id="note-img" src="Recursos/Fondos/black-pixel-art-music-note-icon-png.png" alt="Mute">
+        <div id="mute-line"></div>
+    </div>
+
+    <div id="skip-intro-btn" onclick="skipCinematic()">
+        <img src="Recursos/Fondos/1507834-200.png" alt="Skip">
+    </div>
+
+    <div id="cinematic">
+        <div id="sky-gradient"></div>
+        <canvas id="starCanvas"></canvas>
+        <div id="cinematic-bg"></div>
+        <div id="flash-overlay"></div>
+    </div>
+
+    <div id="intro" style="display:none">
+        <div class="foliage-frame"></div>
+        
+        <!-- Logo Arriba -->
+        <h1 class="pixel-text floating fade-element">Poke-Arcade</h1>
+        
+        <!-- Grupo de Inicio Abajo -->
+        <div class="start-group fade-element">
+            <p class="pixel-text main-msg">Pulsa START para comenzar</p>
+            <button id="skip-btn" onclick="startGame()">START</button>
+        </div>
+    </div>
+
+    <div id="menu" style="display:none">
+        <h2 class="pixel-text">ELIGE TU RETO</h2>
+        <div class="game-grid">
+            <button class="game-card">MINIJUEGO 1</button>
+            <button class="game-card">MINIJUEGO 2</button>
+            <button class="game-card">MINIJUEGO 3</button>
+            <button class="game-card">MINIJUEGO 4</button>
+            <button class="game-card">MINIJUEGO 5</button>
+            <button class="game-card">MINIJUEGO 6</button>
+            <button class="game-card">MINIJUEGO 7</button>
+            <button class="game-card">MINIJUEGO 8</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
